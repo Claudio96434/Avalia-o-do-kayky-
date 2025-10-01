@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avaliação do nosso atendimento</title>
+  <style>
+    body {
+      background-color: #111;
+      color: #fff;
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      padding: 30px;
+    }
+
+    h1 {
+      color: #FFD700;
+      font-size: 2em;
+    }
+
+    .sushi {
+      font-size: 2rem;
+    }
+
+    .button {
+      background-color: #ff4d4d;
+      border: none;
+      padding: 15px 30px;
+      color: white;
+      font-size: 1.2em;
+      border-radius: 10px;
+      margin: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .button:hover {
+      background-color: #e84343;
+    }
+
+    #output {
+      margin-top: 30px;
+      font-size: 1.4em;
+      color: #fff;
+      padding: 10px;
+      border: 1px solid #444;
+      border-radius: 10px;
+      background-color: #1c1c1c;
+      min-height: 60px;
+    }
+
+    #mensagem {
+      margin-top: 10px;
+      color: #00ff88;
+      font-size: 1em;
+      display: none;
+    }
+
+    a.link-button {
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: none;
+      background-color: #ff4d4d;
+      color: white;
+      padding: 15px 30px;
+      border-radius: 10px;
+      font-size: 1.2em;
+      transition: 0.3s;
+    }
+
+    a.link-button:hover {
+      background-color: #e84343;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sushi">🍣</div>
+  <h1>Avaliação do nosso atendimento</h1>
+  <div class="sushi">🍣</div>
+
+  <p>Clique no botão abaixo para gerar e copiar sua frase 👇</p>
+
+  <button class="button" onclick="gerarFrase()">Gerar & Copiar</button>
+
+  <div id="mensagem">✅ Sua frase foi gerada e copiada com sucesso!</div>
+
+  <div id="output"></div>
+
+  <a class="link-button" href="https://g.page/r/CSitzSrWIKTWEAE/review" target="_blank">
+    Ir direto para avaliação
+  </a>
+
+  <script>
+    const partesInicio = [
+      "Kayky oferece", "O serviço do Kayky é", "A experiência com Kayky foi", "Com Kayky tivemos", 
+      "Fiquei impressionado com o Kayky e seu", "O atendimento de Kayky tem", 
+      "Kayky sempre entrega", "A qualidade do Kayky é", "Kayky nos proporcionou"
+    ];
+
+    const meio = [
+      "um ótimo atendimento e", "uma ótima qualidade e", "um atendimento incrível com", 
+      "excelente qualidade e", "um serviço impecável com", "atenção e qualidade com"
+    ];
+
+    const fim = [
+      "profissionalismo.", "carinho no serviço.", "rapidez no atendimento.", 
+      "dedicação total.", "excelente apresentação.", "respeito ao cliente.",
+      "confiança garantida.", "atendimento nota 10.", "qualidade surpreendente."
+    ];
+
+    function gerarFrase() {
+      const inicio = partesInicio[Math.floor(Math.random() * partesInicio.length)];
+      const meioFrase = meio[Math.floor(Math.random() * meio.length)];
+      const fimFrase = fim[Math.floor(Math.random() * fim.length)];
+
+      const frase = `${inicio} ${meioFrase} ${fimFrase}`;
+      document.getElementById("output").textContent = frase;
+
+      navigator.clipboard.writeText(frase).then(() => {
+        const mensagem = document.getElementById("mensagem");
+        mensagem.style.display = "block";
+
+        setTimeout(() => {
+          mensagem.style.display = "none";
+        }, 3000);
+      }).catch(err => {
+        console.error("Erro ao copiar:", err);
+      });
+    }
+  </script>
+
+</body>
+</html>
